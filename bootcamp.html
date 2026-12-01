@@ -1,1 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilgaz Uygur | Bootcamp Week</title>
+<meta name="description" content="Bootcamp week documentation by Ilgaz Uygur: a 3D printed box, a milled PCB and a laser cut robot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E2231A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+:root{
+  --bg:#F2F3F0;
+  --panel:#FAFAF8;
+  --hover:#E7E9E4;
+  --ink:#17191C;
+  --muted:#5B6167;
+  --line:rgba(23,25,28,.13);
+  --accent:#E2231A;
+  --accent-soft:rgba(226,35,26,.07);
+  --font:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#151719;
+    --panel:#1C1F22;
+    --hover:#25292D;
+    --ink:#E9EBE6;
+    --muted:#A2A8AE;
+    --line:rgba(233,235,230,.13);
+    --accent:#FF4D40;
+    --accent-soft:rgba(255,77,64,.09);
+  }
+}
 
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:1.0625rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+
+/* ---------- Navigation ---------- */
+.nav{
+  position:sticky;top:0;z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.links{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+.links a{
+  display:block;
+  padding:6px 0;
+  color:var(--muted);
+  font-weight:500;
+  text-decoration:none;
+  border-bottom:1.5px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.links a:hover,.links a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.menu-btn{
+  display:none;
+  width:42px;height:42px;
+  place-items:center;
+  border:1px solid var(--line);border-radius:8px;
+  background:var(--panel);color:var(--ink);
+  cursor:pointer;
+}
+
+/* ---------- Hero ---------- */
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:28px;
+  color:var(--muted);font-weight:500;font-size:.9375rem;
+  text-decoration:none;
+  transition:color .15s;
+}
+.back:hover{color:var(--accent)}
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,64px)}
+h1{
+  margin:0;
+  font-size:clamp(3rem,7.5vw,5.75rem);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-.04em;
+}
+h1 .sub{
+  display:block;
+  margin-top:20px;
+  font-size:clamp(1.125rem,2vw,1.5rem);
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:-.01em;
+  color:var(--muted);
+}
+.jump{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:40px 0 0;padding:0;list-style:none;
+}
+.jump a{
+  display:flex;align-items:baseline;gap:12px;
+  height:100%;
+  padding:16px 18px;
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;
+  text-decoration:none;
+  transition:border-color .15s,background .15s;
+}
+.jump a:hover{border-color:var(--accent);background:var(--hover)}
+.jump .num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.jump .t{display:block;font-weight:700;letter-spacing:-.01em}
+.jump .d{display:block;color:var(--muted);font-size:.9375rem}
+
+/* ---------- Project ---------- */
+.project{
+  padding:clamp(48px,7vw,80px) 0;
+  border-top:1px solid var(--line);
+}
+.p-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:28px}
+.p-num{color:var(--accent);font-weight:700;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.p-head h2{
+  margin:0;
+  font-size:clamp(2rem,4.5vw,3.25rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;width:100%}
+.tags li{
+  padding:5px 13px;
+  border:1px solid var(--line);border-radius:999px;
+  font-size:.875rem;font-weight:500;color:var(--muted);
+}
+
+.p-top{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:28px;
+  align-items:start;
+}
+.goal{
+  margin:0 0 24px;
+  padding:22px 24px;
+  background:var(--accent-soft);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:12px;
+}
+.label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--accent);
+  font-size:.8125rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.goal p{margin:0;font-size:1.1875rem;font-weight:500;line-height:1.5;letter-spacing:-.005em}
+
+.notes{margin:0}
+.notes div{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  gap:20px;
+  padding:18px 0;
+  border-top:1px solid var(--line);
+}
+.notes dt{color:var(--muted);font-weight:600;font-size:.9375rem;padding-top:2px}
+.notes dd{margin:0}
+.notes dd p{margin:0 0 10px}
+.notes dd p:last-child{margin-bottom:0}
+
+.specs{
+  margin:24px 0 0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.specs div{background:var(--panel);padding:14px 16px}
+.specs dt{color:var(--muted);font-size:.8125rem}
+.specs dd{margin:2px 0 0;font-weight:600;line-height:1.35}
+
+/* ---------- Photos ---------- */
+.shot{margin:0}
+.shot button{
+  display:block;width:100%;
+  padding:0;border:0;
+  background:none;color:inherit;font:inherit;text-align:left;
+  cursor:zoom-in;
+}
+.shot .frame{
+  display:block;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--hover);
+}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.shot button:hover img{transform:scale(1.03)}
+.shot.screen .frame{background:#fff}
+.shot.screen img{object-fit:contain;padding:8px}
+.shot figcaption{margin-top:8px;color:var(--muted);font-size:.9375rem;line-height:1.4}
+
+.feature .frame{aspect-ratio:3/4}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px 16px;
+  margin-top:36px;
+}
+.gallery .frame{aspect-ratio:4/3}
+
+/* ---------- Lightbox ---------- */
+dialog.lb{
+  width:min(1100px,94vw);max-height:94vh;
+  padding:0;border:0;border-radius:14px;
+  background:var(--panel);color:var(--ink);
+  overflow:hidden;
+}
+dialog.lb::backdrop{background:rgba(10,11,12,.82)}
+.lb img{width:100%;max-height:calc(94vh - 64px);object-fit:contain;background:#0d0e10}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 20px}
+.lb-cap{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-close{
+  flex:none;
+  padding:8px 14px;
+  border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);font:inherit;font-weight:500;
+  cursor:pointer;
+}
+.lb-close:hover{border-color:var(--accent)}
+
+/* ---------- End links ---------- */
+.end{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:8px 0 clamp(56px,8vw,96px);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 20px;
+  border:1px solid var(--line);border-radius:999px;
+  background:var(--panel);
+  font-weight:600;text-decoration:none;
+  transition:border-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- Footer ---------- */
+footer{margin-top:auto;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9375rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .menu-btn{display:grid}
+  .links{
+    display:none;
+    position:absolute;top:68px;left:0;right:0;
+    flex-direction:column;gap:0;
+    padding:8px clamp(20px,5vw,48px) 16px;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .links.open{display:flex}
+  .links a{padding:12px 0;border-bottom:0}
+  .links a[aria-current="page"]{color:var(--accent)}
+  .jump{grid-template-columns:1fr}
+  .p-top{grid-template-columns:1fr}
+  .feature{order:-1}
+  .feature .frame{aspect-ratio:4/3}
+  .notes div{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Ilgaz Uygur</a>
+
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <ul class="links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bootcamp.html" aria-current="page">Bootcamp Week</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="documentation.html">Documentation</a></li>
+      <li><a href="https://github.com/IlgazUygur" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="index.html"><span aria-hidden="true">←</span> Back to Home</a>
+
+  <section class="hero">
+    <h1>
+      Bootcamp Week
+      <span class="sub">Three projects: a 3D printed box, a PCB and a laser cut robot.</span>
+    </h1>
+
+    <ul class="jump">
+      <li><a href="#box"><span class="num">01</span><span><span class="t">Box Design</span><span class="d">Onshape + 3D printing</span></span></a></li>
+      <li><a href="#pcb"><span class="num">02</span><span><span class="t">PCB Design</span><span class="d">KiCad + milling</span></span></a></li>
+      <li><a href="#robot"><span class="num">03</span><span><span class="t">Laser Cut Robot</span><span class="d">Laser cutting</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ===================== 01 BOX ===================== -->
+  <article class="project" id="box" aria-labelledby="box-title">
+    <div class="p-head">
+      <span class="p-num">01</span>
+      <h2 id="box-title">Box Design</h2>
+      <ul class="tags"><li>Onshape</li><li>3D printing</li><li>Magnets</li></ul>
+    </div>
+
+    <div class="p-top">
+      <div>
+        <div class="goal">
+          <span class="label">Goal</span>
+          <p>My goal was to design a box on Onshape and 3D print it. It needed a lock mechanism that clicks, magnets to hold the sides, and enough space for my PCB.</p>
+        </div>
+
+        <dl class="notes">
+          <div>
+            <dt>Design</dt>
+            <dd>
+              <p>While designing the boxes, I was inspired from Mr. Sedat’s fab academy final project. I measured the datas from his example box and made some changes to adjust to my design.</p>
+              <p>I used magnets with a 2.5 mm radius to stick the sides.</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Struggles</dt>
+            <dd>
+              <p>While designing it, I was inexperienced in 3d designing on Onshape. I struggled most on creating circular patterns, and I got help from googling.</p>
+              <p>The sides of the boxes were the easier parts for me. The harder part was the lock mechanism and understanding the logic behind how it clicked.</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Printing</dt>
+            <dd><p>I printed total of 3 times because my first print was damaged. My second one was lost in lab, and third one is the working one.</p></dd>
+          </div>
+          <div>
+            <dt>What I learned</dt>
+            <dd><p>I practice on 3d design and started to understand the logic and got faster.</p></dd>
+          </div>
+        </dl>
+
+        <dl class="specs">
+          <div><dt>Software</dt><dd>Onshape</dd></div>
+          <div><dt>Printer</dt><dd>Bambu Lab A1</dd></div>
+          <div><dt>Magnets</dt><dd>2.5 mm radius</dd></div>
+          <div><dt>Prints</dt><dd>3</dd></div>
+        </dl>
+      </div>
+
+      <figure class="shot feature">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/04_bambu_a1_baski_on_gorunum.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/04_bambu_a1_baski_on_gorunum.jpeg" alt="Four pink box lids printing on the Bambu Lab A1" loading="lazy"></span>
+        </button>
+        <figcaption>Printing my lids on the Bambu Lab A1.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/09_kutu_baski_sonuc.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/09_kutu_baski_sonuc.jpeg" alt="Mr. Sedat's red example box with two magnets in the corners" loading="lazy"></span>
+        </button>
+        <figcaption>Mr. Sedat’s example box that I measured.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/07_beyaz_parca_ust_gorunum.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/07_beyaz_parca_ust_gorunum.jpeg" alt="Mr. Sedat's white example lid" loading="lazy"></span>
+        </button>
+        <figcaption>Mr. Sedat’s example lid.</figcaption>
+      </figure>
+      <figure class="shot screen">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/01_onshape_kutu_tasarim_genel.png">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/01_onshape_kutu_tasarim_genel.png" alt="Box model in Onshape with the feature list" loading="lazy"></span>
+        </button>
+        <figcaption>The box model in Onshape.</figcaption>
+      </figure>
+      <figure class="shot screen">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/02_onshape_kutu_tasarim_yakin.png">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/02_onshape_kutu_tasarim_yakin.png" alt="Close-up of the box model showing the magnet holes" loading="lazy"></span>
+        </button>
+        <figcaption>Close-up with the magnet holes.</figcaption>
+      </figure>
+      <figure class="shot screen">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/03_onshape_kutu_ic_gorunum.png">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/01_3D_Tasarim_ve_Baski/03_onshape_kutu_ic_gorunum.png" alt="Box model seen from another angle showing the inside" loading="lazy"></span>
+        </button>
+        <figcaption>Inside view of the box.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ===================== 02 PCB ===================== -->
+  <article class="project" id="pcb" aria-labelledby="pcb-title">
+    <div class="p-head">
+      <span class="p-num">02</span>
+      <h2 id="pcb-title">PCB Design</h2>
+      <ul class="tags"><li>KiCad</li><li>PCB milling</li><li>Electronics</li></ul>
+    </div>
+
+    <div class="p-top">
+      <div>
+        <div class="goal">
+          <span class="label">Goal</span>
+          <p>My goal was to design my first PCB on KiCad, mill it on the SRM-20 and make it small enough to fit in my box.</p>
+        </div>
+
+        <dl class="notes">
+          <div>
+            <dt>Design</dt>
+            <dd>
+              <p>I designed my PCB with KiCad app. It was my first time using it. After I created the schematics. I imported the necessary Fab Academy libraries.</p>
+              <p>On actually creating the design, I tried to minimize the size of my PCB board to fit in the box and waste as little as possible.</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Struggles</dt>
+            <dd><p>On my first cut, some parts weren’t deep enough and the board had short circuits. On my second print, I calibrated the machine better and fixed the problem.</p></dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd><p>In the end it's working and it all passed my tests with a multimeter. It took me around 2 hours to design the board and approximately 1 hours to understand the problem and fix it.</p></dd>
+          </div>
+          <div>
+            <dt>What I learned</dt>
+            <dd><p>I learned how to create schematics and connect electronic parts on copper board.</p></dd>
+          </div>
+        </dl>
+
+        <dl class="specs">
+          <div><dt>Software</dt><dd>KiCad</dd></div>
+          <div><dt>Machine</dt><dd>SRM-20</dd></div>
+          <div><dt>Testing</dt><dd>Multimeter</dd></div>
+          <div><dt>Time</dt><dd>~2 h design, ~1 h fix</dd></div>
+        </dl>
+      </div>
+
+      <figure class="shot feature">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/15_pcb_sonuc_2.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/15_pcb_sonuc_2.jpeg" alt="Milled copper PCB on a cutting mat" loading="lazy"></span>
+        </button>
+        <figcaption>The milled PCB.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/01_kicad_sematik_genel.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/01_kicad_sematik_genel.jpeg" alt="KiCad schematic with resistors, capacitors, LEDs, pin header and XIAO module" loading="lazy"></span>
+        </button>
+        <figcaption>The schematic in KiCad.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/02_kicad_sematik_yakin.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/02_kicad_sematik_yakin.jpeg" alt="Close-up of the XIAO module and pin header in the schematic" loading="lazy"></span>
+        </button>
+        <figcaption>XIAO module and pin header.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/10_srm20_frezeleme_takip_1.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/10_srm20_frezeleme_takip_1.jpeg" alt="Watching the SRM-20 milling machine while it cuts" loading="lazy"></span>
+        </button>
+        <figcaption>Milling on the SRM-20.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/07_srm20_kazima_yakin_1.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/07_srm20_kazima_yakin_1.jpeg" alt="Close-up of the milling bit cutting the copper board" loading="lazy"></span>
+        </button>
+        <figcaption>Cutting the traces.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/09_srm20_kazima_yakin_3.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/09_srm20_kazima_yakin_3.jpeg" alt="Milling bit in the middle of a cut with copper dust" loading="lazy"></span>
+        </button>
+        <figcaption>Mid-cut, close-up.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/12_srm20_firca_ile_temizlik.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/12_srm20_firca_ile_temizlik.jpeg" alt="Holding a brush to clean the dust in front of the SRM-20" loading="lazy"></span>
+        </button>
+        <figcaption>Cleaning the dust with a brush.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/13_srm20_kazima_tamamlandi.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/13_srm20_kazima_tamamlandi.jpeg" alt="Finished board still on the bed of the milling machine" loading="lazy"></span>
+        </button>
+        <figcaption>Finished board in the machine.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/03_PCB_Freze/14_pcb_sonuc_1.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/03_PCB_Freze/14_pcb_sonuc_1.jpeg" alt="Another milled copper board on a cutting mat" loading="lazy"></span>
+        </button>
+        <figcaption>Another milled board.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ===================== 03 ROBOT ===================== -->
+  <article class="project" id="robot" aria-labelledby="robot-title">
+    <div class="p-head">
+      <span class="p-num">03</span>
+      <h2 id="robot-title">Laser Cut Robot</h2>
+      <ul class="tags"><li>Laser cutting</li><li>xTool</li><li>Week 3</li></ul>
+    </div>
+
+    <div class="p-top">
+      <div>
+        <div class="goal">
+          <span class="label">Goal</span>
+          <p>My goal was to design a robot from flat parts that connect to each other and stand on its own, then cut it with the laser cutter.</p>
+        </div>
+
+        <dl class="notes">
+          <div>
+            <dt>Design</dt>
+            <dd><p>For my week 3’s laser cutting project, I 3d created a robot with total 7 parts including head neck body 2 legs 2 hands. I designed the robot to be stick together.</p></dd>
+          </div>
+          <div>
+            <dt>Struggles</dt>
+            <dd>
+              <p>While designing it, the most complicated part was making sure it would balance and the parts would connect properly.</p>
+              <p>While cutting it, the first 2 cuts were failed because my cutting power and speed wasn’t appropriate for the cardboard I was using.</p>
+            </dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd><p>In the end I used 95 power and 40 speed to cut it and it worked.</p></dd>
+          </div>
+        </dl>
+
+        <dl class="specs">
+          <div><dt>Machine</dt><dd>xTool laser cutter</dd></div>
+          <div><dt>Parts</dt><dd>7</dd></div>
+          <div><dt>Power</dt><dd>95</dd></div>
+          <div><dt>Speed</dt><dd>40</dd></div>
+        </dl>
+      </div>
+
+      <figure class="shot feature">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/10_robot_montaj_sonuc.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/10_robot_montaj_sonuc.jpeg" alt="Assembled wooden robot standing on a cutting mat" loading="lazy"></span>
+        </button>
+        <figcaption>The finished robot, standing on its own.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot screen">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/02_robot_parcalari_dxf.png">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/02_robot_parcalari_dxf.png" alt="Outline drawing of the 7 robot parts" loading="lazy"></span>
+        </button>
+        <figcaption>The 7 parts ready for cutting.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/03_xtool_yazilim_yerlesim.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/03_xtool_yazilim_yerlesim.jpeg" alt="Robot parts placed on the material in the xTool software" loading="lazy"></span>
+        </button>
+        <figcaption>Placing the parts in xTool.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/04_xtool_yazilim_kesim_ayarlari.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/04_xtool_yazilim_kesim_ayarlari.jpeg" alt="Power and speed settings in the xTool software" loading="lazy"></span>
+        </button>
+        <figcaption>Power and speed settings.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/05_xtool_malzeme_yerlesim.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/05_xtool_malzeme_yerlesim.jpeg" alt="Parts lined up on the sheet inside the laser cutter" loading="lazy"></span>
+        </button>
+        <figcaption>The parts lined up on the sheet.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/06_lazer_kesim_islemi_1.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/06_lazer_kesim_islemi_1.jpeg" alt="Laser head cutting the robot parts" loading="lazy"></span>
+        </button>
+        <figcaption>Laser cutting.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/09_kesilmis_parcalar.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/09_kesilmis_parcalar.jpeg" alt="Cut robot parts still in the sheet" loading="lazy"></span>
+        </button>
+        <figcaption>The cut parts.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" data-full="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/11_robot_rafta.jpeg">
+          <span class="frame"><img src="Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/11_robot_rafta.jpeg" alt="The robot standing on a shelf in the lab" loading="lazy"></span>
+        </button>
+        <figcaption>The robot on a shelf in the lab.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <nav class="end" aria-label="Page links">
+    <a class="btn main" href="index.html"><span aria-hidden="true">←</span> Back to Home</a>
+    <a class="btn" href="#top" onclick="window.scrollTo({top:0});return false;">Back to top <span aria-hidden="true">↑</span></a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ilgaz Uygur</div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo">
+  <img id="lb-img" alt="">
+  <div class="lb-bar">
+    <span class="lb-cap" id="lb-cap"></span>
+    <button class="lb-close" type="button" id="lb-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+  const menuBtn = document.querySelector(".menu-btn");
+  const navLinks = document.getElementById("nav-links");
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+  });
+
+  const lb = document.getElementById("lb");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  document.querySelectorAll(".shot button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      const cap = btn.closest("figure").querySelector("figcaption");
+      if (typeof lb.showModal !== "function") { window.open(btn.dataset.full, "_blank"); return; }
+      lbImg.src = btn.dataset.full;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent : "";
+      lb.showModal();
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+</script>
+</body>
+</html>
