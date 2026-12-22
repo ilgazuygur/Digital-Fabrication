@@ -21,7 +21,7 @@ Weekly assignments live in [`fab-academy/`](fab-academy/), one folder per week: 
 |---|---|---|
 | 3 | Computer-Controlled Cutting | Tux vinyl sticker, press-fit laser cut robot |
 | 4 | Embedded Programming | Secure Message Box on a XIAO ESP32-C6 |
-| 5 | 3D Scanning and Printing | Anıtkabir model with a trapped ball |
+| 5 | 3D Scanning and Printing | Caged Ball, a ball trapped inside a printed cage |
 
 ## Files
 
