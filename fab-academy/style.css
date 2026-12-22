@@ -337,3 +337,4 @@ details.code pre code{background:none;padding:0;overflow-wrap:normal}
 .doc .no,.shot .no{color:#d6322b}
 .doc .yes,.shot .yes{color:#2e9e5b}
 @media (prefers-color-scheme:dark){.doc .no,.shot .no{color:#ff6b61}.doc .yes,.shot .yes{color:#5fcf8b}}
+.goals{margin-top:44px}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
-<link rel="stylesheet" href="../style.css?v=6b2521e9">
+<link rel="stylesheet" href="../style.css?v=53424532">
 </head>
 <body>
 <header class="nav">
@@ -33,11 +33,15 @@
 </header>
 <main class="wrap">
 <a class="back" href="../">← All weeks</a>
-<section class="hero"><h1 class="week">Embedded Programming<span class="sub">Week 4. A box that keeps a message secret and notices when someone touches it.</span></h1></section><section class="project" id="start">
+<section class="hero"><h1 class="week">Embedded Programming<span class="sub">Week 4. A box that keeps a message secret and notices when someone touches it.</span></h1><div class="doc goals">
+<h3>Goals of this week</h3>
+<ul><li>Look through the datasheet of a microcontroller</li><li>Write and test a program that uses inputs and outputs and communicates with another device</li></ul>
+<h3>Learning objectives</h3>
+<ul><li>Write a program, upload it to a board and test it</li><li>Use wired and wireless communication</li></ul>
+</div></section><section class="project" id="start">
 <div class="p-head"><h2>Getting ready</h2><ul class="tags"><li>XIAO ESP32-C6</li><li>Arduino IDE</li></ul></div>
 <div class="doc">
 <h3>What was the goal?</h3>
-<p>This week I had to read the datasheet of a microcontroller, then write and test a program that uses input and output devices and communicates with another device.</p>
 <p>I did this in two parts. First I made a simple program with a button, an LED and Serial communication. It worked, but it was too easy for me and I wanted to add more. In the second part I made a <strong>Secure Message Box</strong>. It encrypts a message, shows the encrypted text on a screen and opens it when I press a button. If someone moves the box or changes the encrypted message, it starts an alarm.</p>
 <h3>Reading the datasheet</h3>
 <p>I used the <strong>Seeed Studio XIAO ESP32-C6</strong>. Its chip is the ESP32-C6, and I looked at the <a href="https://documentation.espressif.com/esp32-c6_datasheet_en.pdf">datasheet</a> from Espressif.</p>
