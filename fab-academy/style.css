@@ -328,3 +328,6 @@ details.code pre code{background:none;padding:0;overflow-wrap:normal}
 .demo{margin:20px 0 28px;max-width:360px}
 .demo video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#000}
 .demo figcaption{margin-top:8px;color:var(--muted);font-size:.9375rem;line-height:1.4}
+.clip{margin:0}
+.clip video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#000}
+.clip figcaption{margin-top:8px;color:var(--muted);font-size:.9375rem;line-height:1.4}

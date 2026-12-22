@@ -43,6 +43,7 @@
 <p>I used the <strong>Seeed Studio XIAO ESP32-C6</strong>. Its chip is the ESP32-C6, and I looked at the <a href="https://documentation.espressif.com/esp32-c6_datasheet_en.pdf">datasheet</a> from Espressif.</p>
 <div class="t-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">ESP32-C6</th></tr></thead><tbody><tr><td>Main processor</td><td>32-bit RISC-V, up to 160 MHz</td></tr><tr><td>Low power processor</td><td>32-bit RISC-V, up to 20 MHz</td></tr><tr><td>ROM</td><td>320 KB</td></tr><tr><td>Main SRAM</td><td>512 KB</td></tr><tr><td>Low power SRAM</td><td>16 KB</td></tr><tr><td>ADC</td><td>12-bit, up to 7 channels</td></tr><tr><td>Wireless</td><td>Wi-Fi 6 (2.4 GHz), Bluetooth LE, Thread, Zigbee</td></tr><tr><td>Security</td><td>Hardware AES and a hardware random number generator</td></tr></tbody></table></div>
 <p>The hardware AES was important for me because my project uses AES. When I uploaded my code, the Output window showed the same chip information, which matched what I read.</p>
+<p>On the edge pins of the XIAO, only D0, D1 and D2 can read analog values. My button and tilt sensor are only on or off, so I could use any digital pin for them.</p>
 <h3>What materials did I use?</h3>
 <div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Model</th><th scope="col">Job</th></tr></thead><tbody><tr><td>Microcontroller</td><td>XIAO ESP32-C6</td><td>Runs the program</td></tr><tr><td>Screen</td><td>OLED, SSD1306, I2C</td><td>Output</td></tr><tr><td>Button</td><td>4-leg push button</td><td>Input</td></tr><tr><td>Tilt sensor</td><td>SW-520D</td><td>Input</td></tr><tr><td>Buzzer</td><td>TMB12A03, 3V active</td><td>Output</td></tr><tr><td>LED</td><td>Red LED with a resistor</td><td>Output</td></tr><tr><td>Other</td><td>Breadboard and jumper wires</td><td>Connections</td></tr></tbody></table></div>
 <p><strong>Software:</strong> Arduino IDE 2.3.11 on Mac, esp32 by Espressif 4.0.0, Adafruit SSD1306 2.5.18.</p>
@@ -51,8 +52,10 @@
 <li>I installed Arduino IDE 2.3.11.</li>
 <li>In <strong>Arduino IDE &gt; Settings</strong> I added this link to the additional boards manager URLs: <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code></li>
 <li>I installed <strong>esp32 by Espressif</strong> from the Boards Manager.</li>
-<li>I selected <strong>XIAO_ESP32C6</strong> as the board and picked its port.</li>
+<li>I selected <strong>XIAO_ESP32C6</strong> as the board and picked its port. On my Mac the port appeared as <code>/dev/cu.usbmodem101</code> when I plugged in the board.</li>
 </ol>
+<h3>How does the program get onto the board?</h3>
+<p>The ESP32-C6 has USB built in, so I only needed a USB-C cable and no separate programmer. When I press Upload, Arduino IDE compiles the code, writes it to the flash memory of the chip and restarts the board. The blink program was 253,952 bytes and took 2 seconds to write. The program stays in the flash, so it starts again every time the board gets power.</p>
 </div><div class="gallery">
 <figure class="shot screen"><button type="button" aria-label="Enlarge: Adding the ESP32 link in Settings."><span class="frame"><img src="images/setup-01-board-manager-url.png" alt="Adding the ESP32 link in Settings." loading="lazy"></span></button><figcaption>Adding the ESP32 link in Settings.</figcaption></figure>
 <figure class="shot screen"><button type="button" aria-label="Enlarge: Installing the esp32 package from the Boards Manager."><span class="frame"><img src="images/setup-02-boards-manager.png" alt="Installing the esp32 package from the Boards Manager." loading="lazy"></span></button><figcaption>Installing the esp32 package from the Boards Manager.</figcaption></figure>
@@ -65,6 +68,7 @@
 <div class="doc">
 <h3>Blink test</h3>
 <p>Before connecting anything, I uploaded a small program that blinks the LED on the XIAO and prints to the Serial Monitor at 115200 baud. I wanted to be sure that the board, the cable and the upload worked.</p>
+<p>The LED on the XIAO works in reverse. <code>LOW</code> turns it on and <code>HIGH</code> turns it off.</p>
 <details class="code"><summary>Blink code</summary><pre><code>void setup() {
   Serial.begin(115200);
   pinMode(LED_BUILTIN, OUTPUT);
@@ -81,15 +85,20 @@ void loop() {
 }</code></pre></details><p><a href="code/blink.ino" download>Download blink.ino</a></p>
 </div><div class="gallery">
 <figure class="shot screen"><button type="button" aria-label="Enlarge: The blink code uploaded to the XIAO."><span class="frame"><img src="images/blink-01-upload.png" alt="The blink code uploaded to the XIAO." loading="lazy"></span></button><figcaption>The blink code uploaded to the XIAO.</figcaption></figure>
+<figure class="clip"><video controls playsinline preload="none" poster="images/blink-test-poster.jpg" src="videos/blink-test.mp4" aria-label="The LED on the XIAO blinking."></video><figcaption>The LED on the XIAO blinking.</figcaption></figure>
 </div><div class="doc">
 <h3>Button circuit</h3>
 <p>I soldered the pin headers onto the XIAO myself to put it on the breadboard. Then I connected one leg of the button to <strong>D1</strong> and the diagonal leg to <strong>GND</strong>.</p>
 <p>I didn't need a resistor for the button. The code uses <code>INPUT_PULLUP</code>, which turns on a resistor inside the chip. The pin reads HIGH normally and LOW when I press the button.</p>
 </div><div class="gallery">
+<figure class="shot "><button type="button" aria-label="Enlarge: The XIAO ESP32-C6."><span class="frame"><img src="images/part1-xiao.jpg" alt="The XIAO ESP32-C6." loading="lazy"></span></button><figcaption>The XIAO ESP32-C6.</figcaption></figure>
+<figure class="shot "><button type="button" aria-label="Enlarge: Parts for the button circuit, before soldering."><span class="frame"><img src="images/part1-parts.jpg" alt="Parts for the button circuit, before soldering." loading="lazy"></span></button><figcaption>Parts for the button circuit, before soldering.</figcaption></figure>
+<figure class="shot "><button type="button" aria-label="Enlarge: The button circuit from above."><span class="frame"><img src="images/button-02-top.jpg" alt="The button circuit from above." loading="lazy"></span></button><figcaption>The button circuit from above.</figcaption></figure>
 <figure class="shot"><button type="button" aria-label="Enlarge: The finished button circuit, connected over USB."><span class="frame"><img src="images/button-01-circuit.jpg" alt="The finished button circuit, connected over USB." loading="lazy"></span></button><figcaption>The finished button circuit, connected over USB.</figcaption></figure>
 </div><div class="doc">
 <h3>Program</h3>
 <ul><li>Pressing the button turns the LED on and off.</li><li>Every press is printed to the Serial Monitor.</li><li>Typing <code>on</code> or <code>off</code> in the Serial Monitor also controls the LED.</li></ul>
+<p>A button doesn't make a clean contact. It bounces for a few milliseconds, and one press can look like many. The code ignores new presses for 50 ms after each press.</p>
 <p>The program used 254,108 bytes (19%) of the program storage and 14,348 bytes (4%) of the memory.</p>
 <details class="code"><summary>Button, LED and Serial code</summary><pre><code>const int BUTTON_PIN = D1;
 const int LED_PIN = LED_BUILTIN;
@@ -142,15 +151,17 @@ void loop() {
     }
   }
 }</code></pre></details><p><a href="code/button-led-serial.ino" download>Download button-led-serial.ino</a></p>
-</div>
-</section><section class="project" id="part-2">
+</div><div class="gallery">
+<figure class="clip"><video controls playsinline preload="none" poster="images/button-led-test-poster.jpg" src="videos/button-led-test.mp4" aria-label="The LED on the XIAO changing with the button."></video><figcaption>The LED on the XIAO changing with the button.</figcaption></figure>
+<figure class="clip"><video controls playsinline preload="none" poster="images/button-serial-test-poster.jpg" src="videos/button-serial-test.mp4" aria-label="Every press printed to the Serial Monitor."></video><figcaption>Every press printed to the Serial Monitor.</figcaption></figure>
+</div></section><section class="project" id="part-2">
 <div class="p-head"><h2>Part 2: Secure Message Box</h2><ul class="tags"><li>AES-256-GCM</li><li>OLED</li><li>Wi-Fi</li></ul></div>
 <div class="doc">
 <h3>How does it work?</h3>
 <p>The box is always in one of three states.</p>
 <div class="t-wrap"><table><thead><tr><th scope="col">State</th><th scope="col">OLED</th><th scope="col">LED</th><th scope="col">Buzzer</th></tr></thead><tbody><tr><td>Locked</td><td>Encrypted text</td><td>Off</td><td>Silent</td></tr><tr><td>Unlocked</td><td>The real message</td><td>On</td><td>Silent</td></tr><tr><td>Alarm</td><td>TAMPER DETECTED</td><td>Blinks fast</td><td>Short beeps</td></tr></tbody></table></div>
 <ol>
-<li>I send a message from the Serial Monitor or from my phone.</li>
+<li>I send a message from the Serial Monitor or from the web page of the box.</li>
 <li>The XIAO encrypts it and keeps only the encrypted version.</li>
 <li>I press the button to read the message, and press it again to lock the box.</li>
 <li>If the box is tilted, the alarm starts and the message is deleted.</li>
@@ -160,8 +171,12 @@ void loop() {
 <h3>Encryption</h3>
 <p>I used <strong>AES-256-GCM</strong>. It hides the message, and it also creates a 16-byte <strong>tag</strong>. When I press the button, the XIAO checks the tag before it opens the message. If even one bit has changed, the tag doesn't match and the message stays closed.</p>
 <p>The XIAO makes a new random key every time it starts, and a new random number called a <strong>nonce</strong> for every message. The same message looks different each time it's encrypted.</p>
+<p>The key is only in the memory of the XIAO. If the box loses power, the key and the message are both gone. A message can be up to 60 characters long.</p>
 <h3>Connections</h3>
 <p>I planned the pins myself.</p>
+</div><div class="gallery">
+<figure class="shot "><button type="button" aria-label="Enlarge: Parts for the Secure Message Box."><span class="frame"><img src="images/box-parts.jpg" alt="Parts for the Secure Message Box." loading="lazy"></span></button><figcaption>Parts for the Secure Message Box.</figcaption></figure>
+</div><div class="doc">
 <div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Leg</th><th scope="col">Goes to</th></tr></thead><tbody><tr><td>OLED</td><td>VCC</td><td>3V3</td></tr><tr><td>OLED</td><td>GND</td><td>GND</td></tr><tr><td>OLED</td><td>SDA</td><td>D0</td></tr><tr><td>OLED</td><td>SCL</td><td>D1</td></tr><tr><td>Button</td><td>One side</td><td>D7</td></tr><tr><td>Button</td><td>Other side</td><td>GND</td></tr><tr><td>LED</td><td>Through the resistor</td><td>D8</td></tr><tr><td>LED</td><td>Other leg</td><td>GND</td></tr><tr><td>Tilt sensor</td><td>One leg</td><td>D9</td></tr><tr><td>Tilt sensor</td><td>Other leg</td><td>GND</td></tr><tr><td>Buzzer</td><td>Long leg (+)</td><td>D10</td></tr><tr><td>Buzzer</td><td>Short leg (-)</td><td>GND</td></tr></tbody></table></div>
 <ul>
 <li><strong>OLED:</strong> it uses I2C, which needs only two signal wires. SDA carries the data and SCL carries the clock.</li>
@@ -171,10 +186,12 @@ void loop() {
 <h3>Communication</h3>
 <ul>
 <li><strong>Wired:</strong> USB Serial at 115200 baud. I can send a message, or type <code>tamper</code> to change one bit of the encrypted message and test the alarm.</li>
-<li><strong>Wireless:</strong> the XIAO opens its own Wi-Fi network called <code>SecureBox</code>. I connect with my phone, open <code>http://192.168.4.1</code> and send a message from a small web page.</li>
+<li><strong>Wireless:</strong> the XIAO opens its own Wi-Fi network called <code>SecureBox</code>. I connect to it, open <code>http://192.168.4.1</code> and send a message from a small web page. In the video I did this from my laptop.</li>
 </ul>
 <h3>Program</h3>
-<p>The main loop checks the tilt sensor, Serial, the web page and the button, then updates the outputs. It uses <code>millis()</code> instead of <code>delay()</code>, because <code>delay()</code> stops the program and the box could miss a movement. The Wi-Fi password in this code is only an example.</p>
+<p>The main loop checks the tilt sensor, Serial, the web page and the button, then updates the outputs. It uses <code>millis()</code> instead of <code>delay()</code>, because <code>delay()</code> stops the program and the box could miss a movement. These are the times I used:</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">What</th><th scope="col">Time</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Button</td><td>30 ms</td><td>Ignores the bouncing of the button</td></tr><tr><td>Tilt sensor</td><td>100 ms</td><td>A very short vibration doesn't start the alarm</td></tr><tr><td>Arming</td><td>1 second</td><td>The box has to stand still before the tilt alarm turns on</td></tr><tr><td>Stopping the alarm</td><td>3 seconds</td><td>A short press can't stop it by accident</td></tr><tr><td>LED in the alarm</td><td>Changes every 100 ms</td><td>Fast blinking</td></tr><tr><td>Buzzer in the alarm</td><td>100 ms every 400 ms</td><td>Short beeps</td></tr></tbody></table></div>
+<p> The Wi-Fi password in this code is only an example.</p>
 <details class="code"><summary>Secure Message Box code</summary><pre><code>#include &lt;Wire.h&gt;
 #include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
@@ -678,6 +695,8 @@ void loop()
 </section><section class="project" id="result">
 <div class="p-head"><h2>What was the result?</h2><ul class="tags"></ul></div>
 <div class="doc">
+<p>I tested the box in this order, and all of it is in the video.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">What happened</th></tr></thead><tbody><tr><td>I sent "Hello!" from the web page</td><td>The OLED showed LOCKED and the encrypted text</td></tr><tr><td>I pressed the button</td><td>The LED turned on and the OLED showed "Hello!"</td></tr><tr><td>I sent a second message and opened it</td><td>It worked the same way</td></tr><tr><td>I picked up and tilted the box</td><td>TAMPER DETECTED, the LED blinked and the buzzer beeped</td></tr><tr><td>I held the button for 3 seconds</td><td>The alarm stopped, and the OLED showed "No message yet" because the message was deleted</td></tr></tbody></table></div>
 <p>Everything works in the final version. When I tilted the box, the alarm started, the OLED showed TAMPER DETECTED, the LED blinked and the buzzer beeped.</p>
 <figure class="demo"><video controls playsinline preload="none" width="478" height="850" poster="images/secure-message-box-demo-poster.jpg" src="videos/secure-message-box-demo.mp4" aria-label="The finished Secure Message Box working"></video><figcaption>The finished box: I send a message from my laptop, open it with the button, then tilt the box to start the alarm.</figcaption></figure>
 <h3>Credits</h3>
