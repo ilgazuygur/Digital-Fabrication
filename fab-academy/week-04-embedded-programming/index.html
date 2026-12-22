@@ -673,12 +673,12 @@ void loop()
 </section><section class="project" id="problems">
 <div class="p-head"><h2>What went wrong?</h2><ul class="tags"></ul></div>
 <div class="doc">
-<div class="t-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Reason</th><th scope="col">What I did</th></tr></thead><tbody><tr><td>My first buzzer wasn't suitable</td><td>The ZX-12A12 is a 12V model</td><td>Used the 3V TMB12A03</td></tr><tr><td>Compiling failed with an error about <code>{build.mcu}</code></td><td>The IDE had selected "ESP32 Family Device"</td><td>Selected XIAO_ESP32C6 again</td></tr><tr><td>The buzzer didn't make a sound during the alarm</td><td>I haven't found the reason yet</td><td>It beeps now, you can hear it in the video below</td></tr></tbody></table></div>
+<div class="t-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Reason</th><th scope="col">What I did</th></tr></thead><tbody><tr><td>My first buzzer wasn't suitable</td><td>The ZX-12A12 is a 12V model</td><td>Used the 3V TMB12A03</td></tr><tr><td>Compiling failed with an error about <code>{build.mcu}</code></td><td>The IDE had selected "ESP32 Family Device"</td><td>Selected XIAO_ESP32C6 again</td></tr></tbody></table></div>
 </div>
 </section><section class="project" id="result">
 <div class="p-head"><h2>What was the result?</h2><ul class="tags"></ul></div>
 <div class="doc">
-<p>The program runs on the board. When I tilted the box, the alarm started, the OLED showed TAMPER DETECTED, the LED blinked and the buzzer beeped.</p>
+<p>Everything works in the final version. When I tilted the box, the alarm started, the OLED showed TAMPER DETECTED, the LED blinked and the buzzer beeped.</p>
 <figure class="demo"><video controls playsinline preload="none" width="478" height="850" poster="images/secure-message-box-demo-poster.jpg" src="videos/secure-message-box-demo.mp4" aria-label="The finished Secure Message Box working"></video><figcaption>The finished box: I send a message from my laptop, open it with the button, then tilt the box to start the alarm.</figcaption></figure>
 <h3>Credits</h3>
 <ul><li>The Secure Message Box code was written with the help of Claude (AI).</li><li>OLED library: <a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306</a>.</li></ul>
