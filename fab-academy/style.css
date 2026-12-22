@@ -334,6 +334,6 @@ details.code pre code{background:none;padding:0;overflow-wrap:normal}
 .big{margin:0 0 32px;max-width:760px}
 .big .frame{aspect-ratio:4/3}
 .shot.right .frame{border-color:#2e9e5b}
-.shot .no{color:#d6322b}
-.shot .yes{color:#2e9e5b}
-@media (prefers-color-scheme:dark){.shot .no{color:#ff6b61}.shot .yes{color:#5fcf8b}}
+.doc .no,.shot .no{color:#d6322b}
+.doc .yes,.shot .yes{color:#2e9e5b}
+@media (prefers-color-scheme:dark){.doc .no,.shot .no{color:#ff6b61}.doc .yes,.shot .yes{color:#5fcf8b}}
