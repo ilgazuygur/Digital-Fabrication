@@ -53,6 +53,12 @@
 <li>I installed <strong>esp32 by Espressif</strong> from the Boards Manager.</li>
 <li>I selected <strong>XIAO_ESP32C6</strong> as the board and picked its port.</li>
 </ol>
+</div><div class="gallery">
+<figure class="shot screen"><button type="button" aria-label="Enlarge: Adding the ESP32 link in Settings."><span class="frame"><img src="images/setup-01-board-manager-url.png" alt="Adding the ESP32 link in Settings." loading="lazy"></span></button><figcaption>Adding the ESP32 link in Settings.</figcaption></figure>
+<figure class="shot screen"><button type="button" aria-label="Enlarge: Installing the esp32 package from the Boards Manager."><span class="frame"><img src="images/setup-02-boards-manager.png" alt="Installing the esp32 package from the Boards Manager." loading="lazy"></span></button><figcaption>Installing the esp32 package from the Boards Manager.</figcaption></figure>
+<figure class="shot screen"><button type="button" aria-label="Enlarge: Finding XIAO_ESP32C6 after the install finished."><span class="frame"><img src="images/setup-03-select-board.png" alt="Finding XIAO_ESP32C6 after the install finished." loading="lazy"></span></button><figcaption>Finding XIAO_ESP32C6 after the install finished.</figcaption></figure>
+<figure class="shot screen"><button type="button" aria-label="Enlarge: The usbmodem101 port appeared when I plugged in the XIAO."><span class="frame"><img src="images/setup-04-port-appears.png" alt="The usbmodem101 port appeared when I plugged in the XIAO." loading="lazy"></span></button><figcaption>The usbmodem101 port appeared when I plugged in the XIAO.</figcaption></figure>
+<figure class="shot screen"><button type="button" aria-label="Enlarge: Board and port both selected."><span class="frame"><img src="images/setup-05-board-and-port.png" alt="Board and port both selected." loading="lazy"></span></button><figcaption>Board and port both selected.</figcaption></figure>
 </div>
 </section><section class="project" id="part-1">
 <div class="p-head"><h2>Part 1: Button, LED and Serial</h2><ul class="tags"><li>Input</li><li>Output</li><li>Serial</li></ul></div>
@@ -73,9 +79,15 @@ void loop() {
   Serial.println(&quot;LED OFF&quot;);
   delay(500);
 }</code></pre></details><p><a href="code/blink.ino" download>Download blink.ino</a></p>
+</div><div class="gallery">
+<figure class="shot screen"><button type="button" aria-label="Enlarge: The blink code uploaded to the XIAO."><span class="frame"><img src="images/blink-01-upload.png" alt="The blink code uploaded to the XIAO." loading="lazy"></span></button><figcaption>The blink code uploaded to the XIAO.</figcaption></figure>
+</div><div class="doc">
 <h3>Button circuit</h3>
 <p>I soldered the pin headers onto the XIAO myself to put it on the breadboard. Then I connected one leg of the button to <strong>D1</strong> and the diagonal leg to <strong>GND</strong>.</p>
 <p>I didn't need a resistor for the button. The code uses <code>INPUT_PULLUP</code>, which turns on a resistor inside the chip. The pin reads HIGH normally and LOW when I press the button.</p>
+</div><div class="gallery">
+<figure class="shot screen"><button type="button" aria-label="Enlarge: Wiring plan for the button."><span class="frame"><img src="images/button-01-wiring.png" alt="Wiring plan for the button." loading="lazy"></span></button><figcaption>Wiring plan for the button.</figcaption></figure>
+</div><div class="doc">
 <h3>Program</h3>
 <ul><li>Pressing the button turns the LED on and off.</li><li>Every press is printed to the Serial Monitor.</li><li>Typing <code>on</code> or <code>off</code> in the Serial Monitor also controls the LED.</li></ul>
 <p>The program used 254,108 bytes (19%) of the program storage and 14,348 bytes (4%) of the memory.</p>
@@ -667,7 +679,7 @@ void loop()
 <div class="p-head"><h2>What was the result?</h2><ul class="tags"></ul></div>
 <div class="doc">
 <p>The program runs on the board. When I tilted the box, the alarm started and the OLED showed TAMPER DETECTED. The buzzer is the part I still need to fix.</p>
-<p class="pending">Photos of the circuit and videos of the tests will be added here.</p>
+<p class="pending">Photos of the finished circuit and videos of the tests will be added here.</p>
 <h3>Credits</h3>
 <ul><li>The Secure Message Box code was written with the help of Claude (AI).</li><li>OLED library: <a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306</a>.</li></ul>
 </div>
