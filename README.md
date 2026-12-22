@@ -13,6 +13,16 @@ Class website for the Digital Fabrication course at Hisar School, where I docume
 
 Full documentation for each project is on the [Projects page](https://ilgazuygur.github.io/Digital-Fabrication/projects.html).
 
+## Fab Academy
+
+Weekly assignments live in [`fab-academy/`](fab-academy/), one folder per week: https://ilgazuygur.github.io/Digital-Fabrication/fab-academy/
+
+| Week | Topic | What I made |
+|---|---|---|
+| 3 | Computer-Controlled Cutting | Tux vinyl sticker, press-fit laser cut robot |
+| 4 | Embedded Programming | Secure Message Box on a XIAO ESP32-C6 |
+| 5 | 3D Scanning and Printing | Anıtkabir model with a trapped ball |
+
 ## Files
 
 | File | What it is |

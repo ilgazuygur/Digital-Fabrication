@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilgaz Uygur | Week 5: 3D Scanning and Printing</title>
+<meta name="description" content="A 3D printed Anıtkabir model with a trapped ball.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E2231A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Ilgaz Uygur</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+    <ul class="links" id="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../bootcamp.html">Bootcamp Week</a></li>
+      <li><a href="../../projects.html">Projects</a></li>
+      <li><a href="../../fab-academy/" aria-current="page">Fab Academy</a></li>
+      <li><a href="https://github.com/ilgazuygur" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../">← All weeks</a>
+<section class="hero"><h1 class="week">3D Scanning and Printing<span class="sub">Week 5. A building with a ball that can never leave it.</span></h1></section><section class="project" id="print">
+<div class="p-head"><h2>Anıtkabir model</h2><ul class="tags"><li>3D printing</li><li>Onshape</li></ul></div>
+<div class="doc">
+<h3>What was the goal?</h3>
+<p>I had to design and 3D print a small object that would be hard to make by cutting material away. I chose a simplified model of <strong>Anıtkabir</strong>.</p>
+<h3>What did I do?</h3>
+<p>I designed it in Onshape as one hollow rectangular building with a floor, columns around it and a flat roof. I left out the steps to keep it simple. There's also a loose ball inside.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead><tbody><tr><td>Building</td><td>45 x 33 mm</td></tr><tr><td>Floor</td><td>5 mm thick</td></tr><tr><td>Roof</td><td>5 mm thick</td></tr></tbody></table></div>
+<h3>Why couldn't it be made subtractively?</h3>
+<p>The ball is bigger than the gaps between the columns, so it can't get in or out. It has to be made inside the building while the building is being made. A cutting tool also can't reach the empty space under the roof through the columns.</p>
+<h3>What was the result?</h3>
+<p>It printed in one go, with the ball already inside.</p>
+<h3>What's next?</h3>
+<p>My teacher asked me to add something on the outside that can rotate too. I'm working on that now.</p>
+<p class="pending">Screenshots of the design, print settings and photos will be added here.</p>
+</div>
+</section><div class="end"><a class="btn" href="../week-04-embedded-programming/">Previous: Week 4</a><a class="btn" href="../">All weeks</a></div>
+</main>
+<footer><div class="wrap">© 2026 Ilgaz Uygur</div></footer>
+<dialog class="lb" id="lb" aria-label="Photo">
+  <img id="lb-img" src="data:," alt="">
+  <div class="lb-bar"><span class="lb-cap" id="lb-cap"></span><button class="lb-close" id="lb-close" type="button">Close</button></div>
+</dialog>
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.getElementById("nav-links");
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+const lb = document.getElementById("lb");
+if (lb) {
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  document.querySelectorAll(".shot button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.closest("figure").querySelector("figcaption").textContent;
+      lb.showModal();
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilgaz Uygur | Week 4: Embedded Programming</title>
+<meta name="description" content="A Secure Message Box on a XIAO ESP32-C6.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E2231A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Ilgaz Uygur</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+    <ul class="links" id="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../bootcamp.html">Bootcamp Week</a></li>
+      <li><a href="../../projects.html">Projects</a></li>
+      <li><a href="../../fab-academy/" aria-current="page">Fab Academy</a></li>
+      <li><a href="https://github.com/ilgazuygur" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../">← All weeks</a>
+<section class="hero"><h1 class="week">Embedded Programming<span class="sub">Week 4. A box that keeps a message secret and notices when someone touches it.</span></h1></section><section class="project" id="start">
+<div class="p-head"><h2>Getting ready</h2><ul class="tags"><li>XIAO ESP32-C6</li><li>Arduino IDE</li></ul></div>
+<div class="doc">
+<h3>What was the goal?</h3>
+<p>This week I had to read the datasheet of a microcontroller, then write and test a program that uses input and output devices and communicates with another device.</p>
+<p>I did this in two parts. First I made a simple program with a button, an LED and Serial communication. It worked, but it was too easy for me and I wanted to add more. In the second part I made a <strong>Secure Message Box</strong>. It encrypts a message, shows the encrypted text on a screen and opens it when I press a button. If someone moves the box or changes the encrypted message, it starts an alarm.</p>
+<h3>Reading the datasheet</h3>
+<p>I used the <strong>Seeed Studio XIAO ESP32-C6</strong>. Its chip is the ESP32-C6, and I looked at the <a href="https://documentation.espressif.com/esp32-c6_datasheet_en.pdf">datasheet</a> from Espressif.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">Feature</th><th scope="col">ESP32-C6</th></tr></thead><tbody><tr><td>Main processor</td><td>32-bit RISC-V, up to 160 MHz</td></tr><tr><td>Low power processor</td><td>32-bit RISC-V, up to 20 MHz</td></tr><tr><td>ROM</td><td>320 KB</td></tr><tr><td>Main SRAM</td><td>512 KB</td></tr><tr><td>Low power SRAM</td><td>16 KB</td></tr><tr><td>ADC</td><td>12-bit, up to 7 channels</td></tr><tr><td>Wireless</td><td>Wi-Fi 6 (2.4 GHz), Bluetooth LE, Thread, Zigbee</td></tr><tr><td>Security</td><td>Hardware AES and a hardware random number generator</td></tr></tbody></table></div>
+<p>The hardware AES was important for me because my project uses AES. When I uploaded my code, the Output window showed the same chip information, which matched what I read.</p>
+<h3>What materials did I use?</h3>
+<div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Model</th><th scope="col">Job</th></tr></thead><tbody><tr><td>Microcontroller</td><td>XIAO ESP32-C6</td><td>Runs the program</td></tr><tr><td>Screen</td><td>OLED, SSD1306, I2C</td><td>Output</td></tr><tr><td>Button</td><td>4-leg push button</td><td>Input</td></tr><tr><td>Tilt sensor</td><td>SW-520D</td><td>Input</td></tr><tr><td>Buzzer</td><td>TMB12A03, 3V active</td><td>Output</td></tr><tr><td>LED</td><td>Red LED with a resistor</td><td>Output</td></tr><tr><td>Other</td><td>Breadboard and jumper wires</td><td>Connections</td></tr></tbody></table></div>
+<p><strong>Software:</strong> Arduino IDE 2.3.11 on Mac, esp32 by Espressif 4.0.0, Adafruit SSD1306 2.5.18.</p>
+<h3>Setting up Arduino IDE</h3>
+<ol>
+<li>I installed Arduino IDE 2.3.11.</li>
+<li>In <strong>Arduino IDE &gt; Settings</strong> I added this link to the additional boards manager URLs: <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code></li>
+<li>I installed <strong>esp32 by Espressif</strong> from the Boards Manager.</li>
+<li>I selected <strong>XIAO_ESP32C6</strong> as the board and picked its port.</li>
+</ol>
+</div>
+</section><section class="project" id="part-1">
+<div class="p-head"><h2>Part 1: Button, LED and Serial</h2><ul class="tags"><li>Input</li><li>Output</li><li>Serial</li></ul></div>
+<div class="doc">
+<h3>Blink test</h3>
+<p>Before connecting anything, I uploaded a small program that blinks the LED on the XIAO and prints to the Serial Monitor at 115200 baud. I wanted to be sure that the board, the cable and the upload worked.</p>
+<details class="code"><summary>Blink code</summary><pre><code>void setup() {
+  Serial.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, LOW);
+  Serial.println(&quot;LED ON&quot;);
+  delay(500);
+
+  digitalWrite(LED_BUILTIN, HIGH);
+  Serial.println(&quot;LED OFF&quot;);
+  delay(500);
+}</code></pre></details><p><a href="code/blink.ino" download>Download blink.ino</a></p>
+<h3>Button circuit</h3>
+<p>I soldered the pin headers onto the XIAO myself to put it on the breadboard. Then I connected one leg of the button to <strong>D1</strong> and the diagonal leg to <strong>GND</strong>.</p>
+<p>I didn't need a resistor for the button. The code uses <code>INPUT_PULLUP</code>, which turns on a resistor inside the chip. The pin reads HIGH normally and LOW when I press the button.</p>
+<h3>Program</h3>
+<ul><li>Pressing the button turns the LED on and off.</li><li>Every press is printed to the Serial Monitor.</li><li>Typing <code>on</code> or <code>off</code> in the Serial Monitor also controls the LED.</li></ul>
+<p>The program used 254,108 bytes (19%) of the program storage and 14,348 bytes (4%) of the memory.</p>
+<details class="code"><summary>Button, LED and Serial code</summary><pre><code>const int BUTTON_PIN = D1;
+const int LED_PIN = LED_BUILTIN;
+
+bool ledOn = false;
+bool lastButtonState = HIGH;
+unsigned long lastPressTime = 0;
+const unsigned long DEBOUNCE_MS = 50;
+
+void setLed(bool on) {
+  ledOn = on;
+  digitalWrite(LED_PIN, on ? LOW : HIGH);
+  Serial.println(on ? &quot;LED: ON&quot; : &quot;LED: OFF&quot;);
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LED_PIN, OUTPUT);
+
+  setLed(false);
+  Serial.println(&quot;Ready. Press the button or type &#x27;on&#x27; / &#x27;off&#x27;.&quot;);
+}
+
+void loop() {
+  bool buttonState = digitalRead(BUTTON_PIN);
+
+  if (buttonState == LOW &amp;&amp; lastButtonState == HIGH) {
+    if (millis() - lastPressTime &gt; DEBOUNCE_MS) {
+      lastPressTime = millis();
+      Serial.println(&quot;Button pressed&quot;);
+      setLed(!ledOn);
+    }
+  }
+  lastButtonState = buttonState;
+
+  if (Serial.available()) {
+    String command = Serial.readStringUntil(&#x27;\n&#x27;);
+    command.trim();
+    command.toLowerCase();
+
+    if (command == &quot;on&quot;) {
+      setLed(true);
+    } else if (command == &quot;off&quot;) {
+      setLed(false);
+    } else {
+      Serial.println(&quot;Unknown command: &quot; + command);
+    }
+  }
+}</code></pre></details><p><a href="code/button-led-serial.ino" download>Download button-led-serial.ino</a></p>
+</div>
+</section><section class="project" id="part-2">
+<div class="p-head"><h2>Part 2: Secure Message Box</h2><ul class="tags"><li>AES-256-GCM</li><li>OLED</li><li>Wi-Fi</li></ul></div>
+<div class="doc">
+<h3>How does it work?</h3>
+<p>The box is always in one of three states.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">State</th><th scope="col">OLED</th><th scope="col">LED</th><th scope="col">Buzzer</th></tr></thead><tbody><tr><td>Locked</td><td>Encrypted text</td><td>Off</td><td>Silent</td></tr><tr><td>Unlocked</td><td>The real message</td><td>On</td><td>Silent</td></tr><tr><td>Alarm</td><td>TAMPER DETECTED</td><td>Blinks fast</td><td>Short beeps</td></tr></tbody></table></div>
+<ol>
+<li>I send a message from the Serial Monitor or from my phone.</li>
+<li>The XIAO encrypts it and keeps only the encrypted version.</li>
+<li>I press the button to read the message, and press it again to lock the box.</li>
+<li>If the box is tilted, the alarm starts and the message is deleted.</li>
+<li>If the encrypted message was changed, the box doesn't open it and starts the alarm.</li>
+<li>I hold the button for 3 seconds to stop the alarm.</li>
+</ol>
+<h3>Encryption</h3>
+<p>I used <strong>AES-256-GCM</strong>. It hides the message, and it also creates a 16-byte <strong>tag</strong>. When I press the button, the XIAO checks the tag before it opens the message. If even one bit has changed, the tag doesn't match and the message stays closed.</p>
+<p>The XIAO makes a new random key every time it starts, and a new random number called a <strong>nonce</strong> for every message. The same message looks different each time it's encrypted.</p>
+<h3>Connections</h3>
+<p>I planned the pins myself.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Leg</th><th scope="col">Goes to</th></tr></thead><tbody><tr><td>OLED</td><td>VCC</td><td>3V3</td></tr><tr><td>OLED</td><td>GND</td><td>GND</td></tr><tr><td>OLED</td><td>SDA</td><td>D0</td></tr><tr><td>OLED</td><td>SCL</td><td>D1</td></tr><tr><td>Button</td><td>One side</td><td>D7</td></tr><tr><td>Button</td><td>Other side</td><td>GND</td></tr><tr><td>LED</td><td>Through the resistor</td><td>D8</td></tr><tr><td>LED</td><td>Other leg</td><td>GND</td></tr><tr><td>Tilt sensor</td><td>One leg</td><td>D9</td></tr><tr><td>Tilt sensor</td><td>Other leg</td><td>GND</td></tr><tr><td>Buzzer</td><td>Long leg (+)</td><td>D10</td></tr><tr><td>Buzzer</td><td>Short leg (-)</td><td>GND</td></tr></tbody></table></div>
+<ul>
+<li><strong>OLED:</strong> it uses I2C, which needs only two signal wires. SDA carries the data and SCL carries the clock.</li>
+<li><strong>Tilt sensor:</strong> there's a small metal ball inside. When the sensor is upright, the ball closes the circuit. When it's tilted, the circuit opens.</li>
+<li><strong>Buzzer:</strong> it can use up to 30 mA, which is a lot for one pin, and I didn't have a suitable transistor. The program only plays 100 ms beeps because of this.</li>
+</ul>
+<h3>Communication</h3>
+<ul>
+<li><strong>Wired:</strong> USB Serial at 115200 baud. I can send a message, or type <code>tamper</code> to change one bit of the encrypted message and test the alarm.</li>
+<li><strong>Wireless:</strong> the XIAO opens its own Wi-Fi network called <code>SecureBox</code>. I connect with my phone, open <code>http://192.168.4.1</code> and send a message from a small web page.</li>
+</ul>
+<h3>Program</h3>
+<p>The main loop checks the tilt sensor, Serial, the web page and the button, then updates the outputs. It uses <code>millis()</code> instead of <code>delay()</code>, because <code>delay()</code> stops the program and the box could miss a movement. The Wi-Fi password in this code is only an example.</p>
+<details class="code"><summary>Secure Message Box code</summary><pre><code>#include &lt;Wire.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+#include &quot;psa/crypto.h&quot;
+
+const char* WIFI_NAME = &quot;SecureBox&quot;;
+const char* WIFI_PASSWORD = &quot;change-me-123&quot;;
+
+const int OLED_SDA_PIN = D0;
+const int OLED_SCL_PIN = D1;
+const int BUTTON_PIN = D7;
+const int LED_PIN = D8;
+const int TILT_PIN = D9;
+const int BUZZER_PIN = D10;
+
+const bool WIPE_WHEN_MOVED = true;
+
+const int MAX_MESSAGE = 60;
+const int NONCE_SIZE = 12;
+const int TAG_SIZE = 16;
+
+const unsigned long DEBOUNCE_MS = 30;
+const unsigned long HOLD_MS = 3000;
+const unsigned long TILT_MS = 100;
+const unsigned long ARM_MS = 1000;
+const unsigned long SERIAL_GAP_MS = 300;
+
+enum BoxState
+{
+  LOCKED,
+  UNLOCKED,
+  ALARM
+};
+
+enum AlarmReason
+{
+  BOX_MOVED,
+  DATA_CHANGED
+};
+
+Adafruit_SSD1306 display(128, 64, &amp;Wire, -1);
+WebServer server(80);
+
+BoxState state = LOCKED;
+AlarmReason alarmReason = BOX_MOVED;
+bool oledFound = false;
+
+psa_key_id_t aesKey = 0;
+uint8_t nonce[NONCE_SIZE];
+uint8_t sealedData[MAX_MESSAGE + TAG_SIZE];
+size_t sealedLength = 0;
+char plainText[MAX_MESSAGE + 1];
+
+bool buttonReading = HIGH;
+bool buttonStable = HIGH;
+bool holdHandled = false;
+unsigned long buttonChangedAt = 0;
+unsigned long buttonPressedAt = 0;
+
+bool tiltArmed = false;
+bool tiltReading = HIGH;
+unsigned long tiltChangedAt = 0;
+
+char serialBuffer[MAX_MESSAGE + 2];
+int serialLength = 0;
+unsigned long serialLastAt = 0;
+
+void wipe(void* data, size_t length)
+{
+  volatile uint8_t* bytes = (volatile uint8_t*)data;
+  for (size_t i = 0; i &lt; length; i++)
+  {
+    bytes[i] = 0;
+  }
+}
+
+void stopIfFailed(psa_status_t status, const char* step)
+{
+  if (status == PSA_SUCCESS)
+  {
+    return;
+  }
+  while (true)
+  {
+    Serial.printf(&quot;Crypto error in %s: %d\n&quot;, step, (int)status);
+    delay(2000);
+  }
+}
+
+void setupCrypto()
+{
+  stopIfFailed(psa_crypto_init(), &quot;init&quot;);
+
+  psa_key_attributes_t attributes = PSA_KEY_ATTRIBUTES_INIT;
+  psa_set_key_type(&amp;attributes, PSA_KEY_TYPE_AES);
+  psa_set_key_bits(&amp;attributes, 256);
+  psa_set_key_algorithm(&amp;attributes, PSA_ALG_GCM);
+  psa_set_key_usage_flags(&amp;attributes, PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_DECRYPT);
+  stopIfFailed(psa_generate_key(&amp;attributes, &amp;aesKey), &quot;key&quot;);
+}
+
+bool encryptMessage(const char* text)
+{
+  if (psa_generate_random(nonce, NONCE_SIZE) != PSA_SUCCESS)
+  {
+    return false;
+  }
+  psa_status_t status = psa_aead_encrypt(aesKey, PSA_ALG_GCM,
+                                         nonce, NONCE_SIZE,
+                                         NULL, 0,
+                                         (const uint8_t*)text, strlen(text),
+                                         sealedData, sizeof(sealedData), &amp;sealedLength);
+  if (status != PSA_SUCCESS)
+  {
+    sealedLength = 0;
+    return false;
+  }
+  return true;
+}
+
+bool decryptMessage()
+{
+  size_t plainLength = 0;
+  psa_status_t status = psa_aead_decrypt(aesKey, PSA_ALG_GCM,
+                                         nonce, NONCE_SIZE,
+                                         NULL, 0,
+                                         sealedData, sealedLength,
+                                         (uint8_t*)plainText, MAX_MESSAGE, &amp;plainLength);
+  if (status != PSA_SUCCESS)
+  {
+    wipe(plainText, sizeof(plainText));
+    return false;
+  }
+  plainText[plainLength] = &#x27;\0&#x27;;
+  return true;
+}
+
+void deleteMessage()
+{
+  wipe(sealedData, sizeof(sealedData));
+  wipe(nonce, sizeof(nonce));
+  wipe(plainText, sizeof(plainText));
+  sealedLength = 0;
+}
+
+void drawLocked()
+{
+  display.setTextSize(1);
+  display.println(&quot;LOCKED&quot;);
+  display.setCursor(0, 16);
+  if (sealedLength == 0)
+  {
+    display.println(&quot;No message yet&quot;);
+    display.println();
+    display.print(&quot;WiFi: &quot;);
+    display.println(WIFI_NAME);
+    display.println(&quot;http://192.168.4.1&quot;);
+    return;
+  }
+  size_t cipherLength = sealedLength - TAG_SIZE;
+  for (size_t i = 0; i &lt; cipherLength; i++)
+  {
+    display.printf(&quot;%02x&quot;, sealedData[i]);
+    if (i % 10 == 9)
+    {
+      display.println();
+    }
+  }
+}
+
+void drawUnlocked()
+{
+  display.setTextSize(1);
+  display.println(&quot;UNLOCKED&quot;);
+  display.setCursor(0, 16);
+  display.setTextSize(strlen(plainText) &lt;= 30 ? 2 : 1);
+  display.print(plainText);
+}
+
+void drawAlarm()
+{
+  display.setTextSize(2);
+  display.println(&quot;TAMPER&quot;);
+  display.println(&quot;DETECTED&quot;);
+  display.setTextSize(1);
+  display.setCursor(0, 40);
+  display.println(alarmReason == BOX_MOVED ? &quot;Box was moved&quot; : &quot;Message was changed&quot;);
+  display.println(&quot;Hold button 3 sec&quot;);
+}
+
+void drawScreen()
+{
+  if (!oledFound)
+  {
+    return;
+  }
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0, 0);
+  if (state == LOCKED)
+  {
+    drawLocked();
+  }
+  else if (state == UNLOCKED)
+  {
+    drawUnlocked();
+  }
+  else
+  {
+    drawAlarm();
+  }
+  display.display();
+}
+
+void lockBox()
+{
+  wipe(plainText, sizeof(plainText));
+  state = LOCKED;
+  Serial.println(&quot;State: LOCKED&quot;);
+  drawScreen();
+}
+
+void startAlarm(AlarmReason reason)
+{
+  wipe(plainText, sizeof(plainText));
+  alarmReason = reason;
+  state = ALARM;
+  if (reason == BOX_MOVED &amp;&amp; WIPE_WHEN_MOVED)
+  {
+    deleteMessage();
+  }
+  Serial.println(reason == BOX_MOVED ? &quot;ALARM: box was moved&quot; : &quot;ALARM: message was changed&quot;);
+  Serial.println(&quot;Hold the button for 3 seconds to stop it.&quot;);
+  drawScreen();
+}
+
+void stopAlarm()
+{
+  if (alarmReason == DATA_CHANGED)
+  {
+    deleteMessage();
+  }
+  tiltArmed = false;
+  tiltChangedAt = millis();
+  Serial.println(&quot;Alarm stopped&quot;);
+  lockBox();
+}
+
+void unlockBox()
+{
+  if (sealedLength == 0)
+  {
+    Serial.println(&quot;There is no message to open.&quot;);
+    return;
+  }
+  if (!decryptMessage())
+  {
+    startAlarm(DATA_CHANGED);
+    return;
+  }
+  state = UNLOCKED;
+  Serial.println(&quot;Tag is correct. State: UNLOCKED&quot;);
+  drawScreen();
+}
+
+const char* storeMessage(const char* text)
+{
+  if (state == ALARM)
+  {
+    return &quot;The alarm is on. Stop it first.&quot;;
+  }
+  if (strlen(text) == 0)
+  {
+    return &quot;The message is empty.&quot;;
+  }
+  if (strlen(text) &gt; MAX_MESSAGE)
+  {
+    return &quot;Too long. The limit is 60 characters.&quot;;
+  }
+  for (size_t i = 0; i &lt; strlen(text); i++)
+  {
+    if (text[i] &lt; 32 || text[i] &gt; 126)
+    {
+      return &quot;Use English letters, numbers and symbols only.&quot;;
+    }
+  }
+  if (!encryptMessage(text))
+  {
+    return &quot;Encryption failed.&quot;;
+  }
+  lockBox();
+  return &quot;Message encrypted and stored.&quot;;
+}
+
+void tamperWithMessage()
+{
+  if (sealedLength == 0)
+  {
+    Serial.println(&quot;Send a message first.&quot;);
+    return;
+  }
+  if (state == ALARM)
+  {
+    Serial.println(&quot;The alarm is already on.&quot;);
+    return;
+  }
+  sealedData[0] ^= 1;
+  Serial.println(&quot;One bit was flipped. Now press the button.&quot;);
+  lockBox();
+}
+
+void checkTilt()
+{
+  bool reading = digitalRead(TILT_PIN);
+  if (reading != tiltReading)
+  {
+    tiltReading = reading;
+    tiltChangedAt = millis();
+  }
+  unsigned long steadyFor = millis() - tiltChangedAt;
+  if (!tiltArmed)
+  {
+    if (tiltReading == LOW &amp;&amp; steadyFor &gt;= ARM_MS)
+    {
+      tiltArmed = true;
+      Serial.println(&quot;Tilt sensor armed&quot;);
+    }
+    return;
+  }
+  if (tiltReading == HIGH &amp;&amp; steadyFor &gt;= TILT_MS &amp;&amp; state != ALARM)
+  {
+    startAlarm(BOX_MOVED);
+  }
+}
+
+void checkButton()
+{
+  bool reading = digitalRead(BUTTON_PIN);
+  if (reading != buttonReading)
+  {
+    buttonReading = reading;
+    buttonChangedAt = millis();
+  }
+  if (buttonReading != buttonStable &amp;&amp; millis() - buttonChangedAt &gt;= DEBOUNCE_MS)
+  {
+    buttonStable = buttonReading;
+    if (buttonStable == LOW)
+    {
+      buttonPressedAt = millis();
+      holdHandled = false;
+    }
+    else if (!holdHandled &amp;&amp; state == LOCKED)
+    {
+      unlockBox();
+    }
+    else if (!holdHandled &amp;&amp; state == UNLOCKED)
+    {
+      lockBox();
+    }
+  }
+  if (buttonStable == LOW &amp;&amp; !holdHandled &amp;&amp; state == ALARM &amp;&amp; millis() - buttonPressedAt &gt;= HOLD_MS)
+  {
+    holdHandled = true;
+    stopAlarm();
+  }
+}
+
+void handleSerialLine()
+{
+  serialBuffer[min(serialLength, MAX_MESSAGE + 1)] = &#x27;\0&#x27;;
+  if (strcmp(serialBuffer, &quot;tamper&quot;) == 0)
+  {
+    tamperWithMessage();
+  }
+  else if (serialLength &gt; 0)
+  {
+    Serial.println(storeMessage(serialBuffer));
+  }
+  wipe(serialBuffer, sizeof(serialBuffer));
+  serialLength = 0;
+}
+
+void checkSerial()
+{
+  while (Serial.available())
+  {
+    char c = Serial.read();
+    serialLastAt = millis();
+    if (c == &#x27;\n&#x27; || c == &#x27;\r&#x27;)
+    {
+      handleSerialLine();
+    }
+    else if (serialLength &lt;= MAX_MESSAGE)
+    {
+      serialBuffer[serialLength] = c;
+      serialLength++;
+    }
+  }
+  if (serialLength &gt; 0 &amp;&amp; millis() - serialLastAt &gt;= SERIAL_GAP_MS)
+  {
+    handleSerialLine();
+  }
+}
+
+void sendPage(const char* note)
+{
+  String page = &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta name=&#x27;viewport&#x27; content=&#x27;width=device-width,initial-scale=1&#x27;&gt;&quot;;
+  page += &quot;&lt;title&gt;Secure Message Box&lt;/title&gt;&lt;style&gt;body{font-family:sans-serif;max-width:420px;margin:40px auto;padding:0 16px}&quot;;
+  page += &quot;input,button{font-size:18px;width:100%;padding:12px;margin:8px 0;box-sizing:border-box}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&quot;;
+  page += &quot;&lt;h1&gt;Secure Message Box&lt;/h1&gt;&lt;p&gt;&quot;;
+  page += note;
+  page += &quot;&lt;/p&gt;&lt;form method=&#x27;POST&#x27; action=&#x27;/send&#x27;&gt;&lt;input name=&#x27;message&#x27; maxlength=&#x27;60&#x27; autocomplete=&#x27;off&#x27; placeholder=&#x27;Message&#x27;&gt;&quot;;
+  page += &quot;&lt;button&gt;Send&lt;/button&gt;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;&quot;;
+  server.send(200, &quot;text/html&quot;, page);
+}
+
+void handleHome()
+{
+  sendPage(&quot;Type a message. The box will encrypt it.&quot;);
+}
+
+void handleSend()
+{
+  sendPage(storeMessage(server.arg(&quot;message&quot;).c_str()));
+}
+
+void updateOutputs()
+{
+  bool ledOn = state == UNLOCKED;
+  bool buzzerOn = false;
+  if (state == ALARM)
+  {
+    ledOn = (millis() / 100) % 2 == 0;
+    buzzerOn = millis() % 400 &lt; 100;
+  }
+  digitalWrite(LED_PIN, ledOn ? HIGH : LOW);
+  digitalWrite(LED_BUILTIN, ledOn ? LOW : HIGH);
+  digitalWrite(BUZZER_PIN, buzzerOn ? HIGH : LOW);
+}
+
+void setupDisplay()
+{
+  Wire.begin(OLED_SDA_PIN, OLED_SCL_PIN);
+  const uint8_t addresses[] = {0x3C, 0x3D};
+  for (int i = 0; i &lt; 2 &amp;&amp; !oledFound; i++)
+  {
+    Wire.beginTransmission(addresses[i]);
+    if (Wire.endTransmission() == 0)
+    {
+      oledFound = display.begin(SSD1306_SWITCHCAPVCC, addresses[i], true, false);
+    }
+  }
+  Serial.println(oledFound ? &quot;OLED found&quot; : &quot;OLED NOT found. Check VCC, GND, SDA and SCL.&quot;);
+}
+
+void setup()
+{
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(TILT_PIN, INPUT_PULLUP);
+
+  Serial.begin(115200);
+  delay(1500);
+  Serial.println(&quot;\nSecure Message Box&quot;);
+
+  setupDisplay();
+
+  bool wifiStarted = WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);
+  Serial.println(wifiStarted ? &quot;WiFi started, open http://192.168.4.1&quot; : &quot;WiFi failed to start&quot;);
+
+  setupCrypto();
+
+  server.on(&quot;/&quot;, HTTP_GET, handleHome);
+  server.on(&quot;/send&quot;, HTTP_POST, handleSend);
+  server.begin();
+
+  tiltChangedAt = millis();
+  Serial.println(&quot;Type a message, or &#x27;tamper&#x27; to damage the stored one.&quot;);
+  lockBox();
+}
+
+void loop()
+{
+  checkTilt();
+  checkSerial();
+  server.handleClient();
+  checkButton();
+  updateOutputs();
+}</code></pre></details><p><a href="code/secure-message-box.ino" download>Download secure-message-box.ino</a></p>
+</div>
+</section><section class="project" id="problems">
+<div class="p-head"><h2>What went wrong?</h2><ul class="tags"></ul></div>
+<div class="doc">
+<div class="t-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Reason</th><th scope="col">What I did</th></tr></thead><tbody><tr><td>I couldn't find Preferences under File</td><td>On Mac it's under Arduino IDE &gt; Settings</td><td>Opened it from there</td></tr><tr><td>Searching for "xiao" showed NO BOARDS FOUND</td><td>The esp32 package was still installing</td><td>Waited for it to finish</td></tr><tr><td>I selected ESP32-C6 Dev Board</td><td>It's a generic board</td><td>Selected XIAO_ESP32C6</td></tr><tr><td>The board stopped and showed "Target halted"</td><td>I pressed Debug instead of Upload</td><td>Stopped Debug, plugged the board in again and pressed Upload</td></tr><tr><td>My first buzzer wasn't suitable</td><td>The ZX-12A12 is a 12V model</td><td>Used the 3V TMB12A03</td></tr><tr><td>Compiling failed with an error about <code>{build.mcu}</code></td><td>The IDE had selected "ESP32 Family Device"</td><td>Selected XIAO_ESP32C6 again</td></tr><tr><td>The buzzer didn't make a sound during the alarm</td><td>I haven't found the reason yet</td><td>Still working on it</td></tr></tbody></table></div>
+</div>
+</section><section class="project" id="result">
+<div class="p-head"><h2>What was the result?</h2><ul class="tags"></ul></div>
+<div class="doc">
+<p>The program runs on the board. When I tilted the box, the alarm started and the OLED showed TAMPER DETECTED. The buzzer is the part I still need to fix.</p>
+<p class="pending">Photos of the circuit and videos of the tests will be added here.</p>
+<h3>Credits</h3>
+<ul><li>The Secure Message Box code was written with the help of Claude (AI).</li><li>OLED library: <a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306</a>.</li></ul>
+</div>
+</section><div class="end"><a class="btn main" href="../week-05-3d-scanning-and-printing/">Next: Week 5</a><a class="btn" href="../week-03-computer-controlled-cutting/">Previous: Week 3</a><a class="btn" href="../">All weeks</a></div>
+</main>
+<footer><div class="wrap">© 2026 Ilgaz Uygur</div></footer>
+<dialog class="lb" id="lb" aria-label="Photo">
+  <img id="lb-img" src="data:," alt="">
+  <div class="lb-bar"><span class="lb-cap" id="lb-cap"></span><button class="lb-close" id="lb-close" type="button">Close</button></div>
+</dialog>
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.getElementById("nav-links");
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+const lb = document.getElementById("lb");
+if (lb) {
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  document.querySelectorAll(".shot button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.closest("figure").querySelector("figcaption").textContent;
+      lb.showModal();
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>

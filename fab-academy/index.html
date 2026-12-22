@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilgaz Uygur | Fab Academy</title>
+<meta name="description" content="Fab Academy weekly documentation by Ilgaz Uygur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E2231A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Ilgaz Uygur</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+    <ul class="links" id="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../bootcamp.html">Bootcamp Week</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../fab-academy/" aria-current="page">Fab Academy</a></li>
+      <li><a href="https://github.com/ilgazuygur" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero"><h1>Fab Academy<span class="sub">What I made each week, how I made it and what went wrong on the way.</span></h1></section>
+<ul class="weeks">
+<li><a class="w" href="week-03-computer-controlled-cutting/"><span class="n">Week 3</span><span><span class="t">Computer-Controlled Cutting</span><span class="d">A vinyl sticker of the Linux penguin and a press-fit robot kit cut with a laser.</span></span><img src="../Photos/Documantasyon%20Fotolari/02_Lazer_Kesim_Robot/06_lazer_kesim_islemi_1.jpeg" alt="" loading="lazy"></a></li>
+<li><a class="w" href="week-04-embedded-programming/"><span class="n">Week 4</span><span><span class="t">Embedded Programming</span><span class="d">A box that encrypts messages and starts an alarm when someone moves it.</span></span></a></li>
+<li><a class="w" href="week-05-3d-scanning-and-printing/"><span class="n">Week 5</span><span><span class="t">3D Scanning and Printing</span><span class="d">A small Anıtkabir with a loose ball trapped inside, printed in one go.</span></span></a></li>
+</ul>
+</main>
+<footer><div class="wrap">© 2026 Ilgaz Uygur</div></footer>
+
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.getElementById("nav-links");
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+const lb = document.getElementById("lb");
+if (lb) {
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  document.querySelectorAll(".shot button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.closest("figure").querySelector("figcaption").textContent;
+      lb.showModal();
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>
