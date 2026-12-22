@@ -86,7 +86,7 @@ void loop() {
 <p>I soldered the pin headers onto the XIAO myself to put it on the breadboard. Then I connected one leg of the button to <strong>D1</strong> and the diagonal leg to <strong>GND</strong>.</p>
 <p>I didn't need a resistor for the button. The code uses <code>INPUT_PULLUP</code>, which turns on a resistor inside the chip. The pin reads HIGH normally and LOW when I press the button.</p>
 </div><div class="gallery">
-<figure class="shot screen"><button type="button" aria-label="Enlarge: Wiring plan for the button."><span class="frame"><img src="images/button-01-wiring.png" alt="Wiring plan for the button." loading="lazy"></span></button><figcaption>Wiring plan for the button.</figcaption></figure>
+<figure class="shot"><button type="button" aria-label="Enlarge: The finished button circuit, connected over USB."><span class="frame"><img src="images/button-01-circuit.jpg" alt="The finished button circuit, connected over USB." loading="lazy"></span></button><figcaption>The finished button circuit, connected over USB.</figcaption></figure>
 </div><div class="doc">
 <h3>Program</h3>
 <ul><li>Pressing the button turns the LED on and off.</li><li>Every press is printed to the Serial Monitor.</li><li>Typing <code>on</code> or <code>off</code> in the Serial Monitor also controls the LED.</li></ul>
@@ -673,13 +673,13 @@ void loop()
 </section><section class="project" id="problems">
 <div class="p-head"><h2>What went wrong?</h2><ul class="tags"></ul></div>
 <div class="doc">
-<div class="t-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Reason</th><th scope="col">What I did</th></tr></thead><tbody><tr><td>I couldn't find Preferences under File</td><td>On Mac it's under Arduino IDE &gt; Settings</td><td>Opened it from there</td></tr><tr><td>Searching for "xiao" showed NO BOARDS FOUND</td><td>The esp32 package was still installing</td><td>Waited for it to finish</td></tr><tr><td>I selected ESP32-C6 Dev Board</td><td>It's a generic board</td><td>Selected XIAO_ESP32C6</td></tr><tr><td>The board stopped and showed "Target halted"</td><td>I pressed Debug instead of Upload</td><td>Stopped Debug, plugged the board in again and pressed Upload</td></tr><tr><td>My first buzzer wasn't suitable</td><td>The ZX-12A12 is a 12V model</td><td>Used the 3V TMB12A03</td></tr><tr><td>Compiling failed with an error about <code>{build.mcu}</code></td><td>The IDE had selected "ESP32 Family Device"</td><td>Selected XIAO_ESP32C6 again</td></tr><tr><td>The buzzer didn't make a sound during the alarm</td><td>I haven't found the reason yet</td><td>Still working on it</td></tr></tbody></table></div>
+<div class="t-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Reason</th><th scope="col">What I did</th></tr></thead><tbody><tr><td>I couldn't find Preferences under File</td><td>On Mac it's under Arduino IDE &gt; Settings</td><td>Opened it from there</td></tr><tr><td>Searching for "xiao" showed NO BOARDS FOUND</td><td>The esp32 package was still installing</td><td>Waited for it to finish</td></tr><tr><td>I selected ESP32-C6 Dev Board</td><td>It's a generic board</td><td>Selected XIAO_ESP32C6</td></tr><tr><td>The board stopped and showed "Target halted"</td><td>I pressed Debug instead of Upload</td><td>Stopped Debug, plugged the board in again and pressed Upload</td></tr><tr><td>My first buzzer wasn't suitable</td><td>The ZX-12A12 is a 12V model</td><td>Used the 3V TMB12A03</td></tr><tr><td>Compiling failed with an error about <code>{build.mcu}</code></td><td>The IDE had selected "ESP32 Family Device"</td><td>Selected XIAO_ESP32C6 again</td></tr><tr><td>The buzzer didn't make a sound during the alarm</td><td>I haven't found the reason yet</td><td>It beeps now, you can hear it in the video below</td></tr></tbody></table></div>
 </div>
 </section><section class="project" id="result">
 <div class="p-head"><h2>What was the result?</h2><ul class="tags"></ul></div>
 <div class="doc">
-<p>The program runs on the board. When I tilted the box, the alarm started and the OLED showed TAMPER DETECTED. The buzzer is the part I still need to fix.</p>
-<p class="pending">Photos of the finished circuit and videos of the tests will be added here.</p>
+<p>The program runs on the board. When I tilted the box, the alarm started, the OLED showed TAMPER DETECTED, the LED blinked and the buzzer beeped.</p>
+<figure class="demo"><video controls playsinline preload="none" width="478" height="850" poster="images/secure-message-box-demo-poster.jpg" src="videos/secure-message-box-demo.mp4" aria-label="The finished Secure Message Box working"></video><figcaption>The finished box: I send a message from my laptop, open it with the button, then tilt the box to start the alarm.</figcaption></figure>
 <h3>Credits</h3>
 <ul><li>The Secure Message Box code was written with the help of Claude (AI).</li><li>OLED library: <a href="https://github.com/adafruit/Adafruit_SSD1306">Adafruit SSD1306</a>.</li></ul>
 </div>
