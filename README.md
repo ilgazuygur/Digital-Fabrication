@@ -40,7 +40,7 @@ To have one place where my teacher and classmates can see how each of my Digital
 I planned the pages, created this public repository, built the home page and the projects page with the same menu and design, uploaded my project images, and published the site with GitHub Pages.
 
 ### What tools/materials did I use?
-GitHub and GitHub Pages for storing and hosting the site, HTML and CSS for the pages, a short JavaScript for the mobile menu, and Claude (an AI assistant) to write and revise the code. No physical materials were used.
+GitHub and GitHub Pages for storing and hosting the site, HTML and CSS for the pages, and a short JavaScript for the mobile menu. No physical materials were used.
 
 ### What went wrong?
 The first design was too complicated, with animations, textures and example projects. Everything was on one page, and the structure didn't match my Advanced AI Concepts class site.
