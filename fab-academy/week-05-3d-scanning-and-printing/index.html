@@ -38,18 +38,29 @@
 <div class="doc">
 <h3>What was the goal?</h3>
 <p>I had to design and 3D print a small object that would be hard to make by cutting material away. I made a <strong>cage with a loose ball inside</strong>.</p>
-<h3>What did I do?</h3>
-<p>I designed it in Onshape as two separate bodies. The cage is a hollow box with a floor, a roof and bars around it. The ball is in the middle.</p>
+<h3>Designing it in Onshape</h3>
+<p>The design has two separate bodies, the cage and the ball. They have to stay separate, because if they were joined the ball would print as a part of the cage and never move.</p>
+<p>The cage is a rectangular box. The floor and the roof are 5 mm thick. The walls are 5 mm thick on the long sides and 3 mm on the short sides. The openings leave the walls as bars, and I can see the ball through them.</p>
 <div class="t-wrap"><table><thead><tr><th scope="col">Part</th><th scope="col">Size</th></tr></thead><tbody><tr><td>Cage</td><td>45 x 33 x 28 mm</td></tr><tr><td>Floor and roof</td><td>5 mm thick</td></tr><tr><td>Ball</td><td>13 mm wide</td></tr><tr><td>Openings on the short sides</td><td>11 mm in the middle, 3 mm on each side</td></tr><tr><td>Openings on the long sides</td><td>4 slots, 2 mm each</td></tr><tr><td>Height of the openings</td><td>18 mm</td></tr></tbody></table></div>
-<p>The size of the ball was the important part. It had to be bigger than the widest opening, and 13 mm is 2 mm more than 11 mm. In the design the ball doesn't touch the cage. There are 3 mm under it and 2 mm above it, so it can move after printing.</p>
+<p>The size of the ball was the important part. There were two things to get right.</p>
+<ul>
+<li><strong>It can't get out.</strong> The ball is 13 mm and the widest opening is 11 mm.</li>
+<li><strong>It doesn't touch anything.</strong> In the design there are 3 mm under the ball, 2 mm above it, 5 mm to the long walls and 13 mm to the short walls. If the gaps were too small, the ball could stick to the cage while printing.</li>
+</ul>
+<p>When the design was finished, I exported it as an STL file and opened it in Bambu Studio.</p>
 </div><div class="gallery">
 <figure class="shot screen"><button type="button" aria-label="Enlarge: The design in Onshape, with the ball inside."><span class="frame"><img src="images/model-onshape.png" alt="The design in Onshape, with the ball inside." loading="lazy"></span></button><figcaption>The design in Onshape, with the ball inside.</figcaption></figure>
 </div><div class="doc">
 <h3>What tools did I use?</h3>
-<ul><li>Onshape for the design</li><li>One of the lab's Bambu Lab 3D printers, with white filament</li></ul>
+<ul><li>Onshape for the design</li><li>Bambu Studio for preparing the print</li><li>The lab's Bambu Lab P1S 3D printer</li><li>White PLA</li></ul>
 <h3>Printing</h3>
-<p>The printer builds the model from the bottom up, layer by layer. The openings between the bars have nothing under their top edge, so the printer needed <strong>tree supports</strong> there. They grow from the bed next to the model and touch it only at the ends of their branches.</p>
-<p>The nozzle was at 200 °C and the bed was at 55 °C. After the print I took the supports off.</p>
+<div class="t-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Printer</td><td>Bambu Lab P1S</td></tr><tr><td>Material</td><td>PLA</td></tr><tr><td>Nozzle</td><td>200 °C</td></tr><tr><td>Bed</td><td>55 °C</td></tr><tr><td>Supports</td><td>On, tree supports</td></tr></tbody></table></div>
+<p>The printer builds everything from the bottom up, so it can't print in the air. My model needed supports in two places.</p>
+<ul>
+<li><strong>The ball.</strong> It starts 3 mm above the floor, and something has to hold it until the print is finished.</li>
+<li><strong>The openings.</strong> There's nothing under their top edges.</li>
+</ul>
+<p>The supports outside are easy to see in the photos. They grow from the bed like small trees and touch the model only at the ends of their branches. After the print I took the supports off by hand, and the ball was free.</p>
 </div><div class="gallery">
 <figure class="shot "><button type="button" aria-label="Enlarge: The printer screen during the print."><span class="frame"><img src="images/print-01-screen.jpg" alt="The printer screen during the print." loading="lazy"></span></button><figcaption>The printer screen during the print.</figcaption></figure>
 <figure class="shot "><button type="button" aria-label="Enlarge: The finished print, still on the bed."><span class="frame"><img src="images/print-02-on-the-bed.jpg" alt="The finished print, still on the bed." loading="lazy"></span></button><figcaption>The finished print, still on the bed.</figcaption></figure>
@@ -64,6 +75,12 @@
 <figure class="clip"><video controls playsinline preload="none" poster="images/ball-moving-poster.jpg" src="videos/ball-moving.mp4" aria-label="The ball moving inside."></video><figcaption>The ball moving inside.</figcaption></figure>
 </div><div class="doc">
 
+<h3>What are the advantages and limits of 3D printing?</h3>
+<ul>
+<li><strong>Advantage:</strong> it can make a part inside another part in one print. I didn't have to put anything together.</li>
+<li><strong>Limit:</strong> it needs supports. They use extra material, and I had to clean them off after the print.</li>
+<li><strong>Limit:</strong> it's slow. My model is only 45 mm long, and the printer still showed 50 minutes left near the start.</li>
+</ul>
 <h3>Files</h3>
 <ul><li><a href="files/caged-ball.stl" download>caged-ball.stl</a>: the cage and the ball</li></ul>
 <h3>What's next?</h3>
